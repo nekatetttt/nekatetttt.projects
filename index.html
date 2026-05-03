@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aviation Training System</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0a1a2f;
+  color: white;
+  text-align: center;
+  margin: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #1e90ff;
+}
+
+.progress-bar {
+  width: 100%;
+  background: #333;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 10px;
+  background: #1e90ff;
+  width: 0%;
+  border-radius: 10px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #1e90ff;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #0077cc;
+}
+
+#nextBtn {
+  display: none;
+}
+
+.result {
+  font-size: 20px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>RAF Training System</h1>
+
+  <div class="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <p id="question"></p>
+
+  <div id="answers"></div>
+
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+  <p class="result" id="result"></p>
+</div>
+
+<script>
+const quiz = [
+  {
+    question: "What does RAF stand for?",
+    answers: ["Royal Air Force", "Regional Air Fleet", "Rapid Air Force"],
+    correct: 0
+  },
+  {
+    question: "What does ATC stand for?",
+    answers: ["Air Traffic Control", "Airline Transport Crew", "Air Traffic Command"],
+    correct: 0
+  },
+  {
+    question: "Which part generates lift?",
+    answers: ["Wing", "Engine", "Tail"],
+    correct: 0
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = quiz[currentQuestion];
+  document.getElementById("question").innerText = q.question;
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.onclick = () => selectAnswer(index);
+    answersDiv.appendChild(btn);
+  });
+
+  document.getElementById("nextBtn").style.display = "none";
+  updateProgress();
+}
+
+function selectAnswer(index) {
+  const q = quiz[currentQuestion];
+
+  if (index === q.correct) {
+    score++;
+  }
+
+  document.getElementById("nextBtn").style.display = "block";
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion < quiz.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function updateProgress() {
+  const progress = ((currentQuestion) / quiz.length) * 100;
+  document.getElementById("progress").style.width = progress + "%";
+}
+
+function showResults() {
+  document.querySelector(".container").innerHTML = `
+    <h1>Training Complete</h1>
+    <p>Your Score: ${score} / ${quiz.length}</p>
+  `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
